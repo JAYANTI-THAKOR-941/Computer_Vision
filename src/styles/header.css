@@ -1,0 +1,72 @@
+/* Modern corporate navigation — Computer Vision */
+.modern-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border);transition:box-shadow .2s ease}
+.modern-header.mh-scrolled{box-shadow:0 8px 26px rgb(20 43 30 / 8%)}
+.mh-skip{position:absolute;left:16px;top:-100px;z-index:5;background:white;color:var(--secondary-dark);padding:10px 16px;border:1px solid var(--secondary-dark)}
+.mh-skip:focus{top:8px}
+.mh-topbar{background:#173b28;color:#e9f3e4;font-size:.75rem;letter-spacing:.01em}
+.mh-top-inner{min-height:35px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mh-top-message,.mh-top-links,.mh-top-links a{display:flex;align-items:center;gap:8px}
+.mh-signal{width:7px;height:7px;flex:none;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px #95c11f25}
+.mh-top-links{gap:23px}
+.mh-top-links a{white-space:nowrap}
+.mh-top-links a:hover{color:var(--primary-light);text-decoration:underline}
+.mh-main{display:flex;align-items:center;gap:clamp(20px,3.2vw,58px);min-height:84px;position:relative}
+.mh-brand{flex:none;display:flex;align-items:center}
+.mh-brand .brand{gap:12px;font-size:1.04rem;letter-spacing:-.035em}
+.mh-brand .brand img{width:46px;height:46px;border-radius:10px}
+.mh-brand .brand small{font-size:.62rem;letter-spacing:.005em}
+.mh-nav{display:flex;align-items:center;justify-content:space-between;flex:1;gap:20px;min-width:0}
+.mh-nav-center{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.5vw,24px);flex:1}
+.mh-nav-link{display:inline-flex;align-items:center;gap:7px;position:relative;padding:12px 3px;border:0;background:transparent;color:#33433a;font:600 .88rem/1.4 var(--font-body);white-space:nowrap;text-decoration:none}
+.mh-nav-link::after{content:"";position:absolute;bottom:4px;left:3px;right:3px;height:2px;border-radius:2px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.mh-nav-link.active,.mh-nav-link.mh-active,.mh-nav-link:hover,.mh-dropdown-trigger[aria-expanded=true]{color:var(--secondary-dark)}
+.mh-nav-link.active::after,.mh-nav-link.mh-active::after,.mh-nav-link:hover::after{transform:scaleX(1)}
+.mh-dropdown-trigger svg{transition:transform .2s ease}
+.mh-dropdown-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+.mh-group{position:relative}
+.mh-dropdown{position:absolute;top:calc(100% + 13px);left:-20px;width:340px;background:#fff;border:1px solid var(--border);border-top:3px solid var(--primary);border-radius:12px;padding:12px;box-shadow:0 18px 48px rgb(20 43 30 / 12%);animation:mh-reveal .18s ease both}
+.mh-dropdown[hidden]{display:none}
+@keyframes mh-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.mh-dropdown-label{padding:6px 8px 8px;margin:0;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--secondary-dark);font-weight:700}
+.mh-drop-link{display:flex;align-items:center;gap:12px;border-radius:8px;padding:11px 9px;color:var(--heading);transition:background .15s ease}
+.mh-drop-link:hover,.mh-drop-link.active{background:var(--background)}
+.mh-drop-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--light-green);color:var(--secondary-dark)}
+.mh-drop-copy{flex:1;min-width:0;display:grid;gap:3px}
+.mh-drop-copy strong{font-size:.86rem;line-height:1.25}
+.mh-drop-copy small{font-size:.72rem;color:var(--text);line-height:1.35}
+.mh-drop-link>svg{color:var(--secondary-dark);flex:none}
+.mh-nav-end{flex:none;display:flex;align-items:center;gap:16px;padding-left:20px;border-left:1px solid var(--border)}
+.mh-contact-button{display:inline-flex;align-items:center;gap:15px;padding:8px 8px 8px 17px;background:var(--secondary-dark);color:white;border:1px solid var(--secondary-dark);border-radius:8px;font-size:.85rem;font-weight:700;white-space:nowrap;transition:background .18s ease,transform .18s ease}
+.mh-contact-button>span{display:grid;place-items:center;background:var(--primary);color:#142b1e;width:32px;height:32px;border-radius:5px}
+.mh-contact-button:hover{background:#214e32;transform:translateY(-1px)}
+.mh-mobile-toggle{display:none}
+@media(max-width:1050px){
+ .mh-main{min-height:74px;justify-content:space-between;gap:14px}
+ .mh-mobile-toggle{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;border:1px solid var(--border);background:var(--background);color:var(--secondary-dark)}
+ .mh-menu-icon{display:grid;gap:5px;width:22px}
+ .mh-menu-icon span{display:block;height:2px;border-radius:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+ .mh-menu-icon.is-open span:first-child{transform:translateY(7px) rotate(45deg)}
+ .mh-menu-icon.is-open span:nth-child(2){opacity:0}
+ .mh-menu-icon.is-open span:last-child{transform:translateY(-7px) rotate(-45deg)}
+ .mh-nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 122px);overflow-y:auto;overscroll-behavior:contain;background:white;border:1px solid var(--border);border-radius:0 0 12px 12px;box-shadow:0 18px 36px #142b1e18;padding:15px}
+ .mh-nav.mh-mobile-open{display:block}
+ .mh-nav-center{display:grid;gap:2px}
+ .mh-nav-link{display:flex;justify-content:space-between;width:100%;padding:14px 12px;border-radius:7px}
+ .mh-nav-link.active,.mh-nav-link.mh-active,.mh-dropdown-trigger[aria-expanded=true]{background:var(--light-green)}
+ .mh-nav-link::after{display:none}
+ .mh-dropdown{position:static;width:auto;margin:6px 0 8px;padding:6px 4px 6px 12px;border:0;border-left:2px solid var(--primary);border-radius:0;box-shadow:none}
+ .mh-nav-end{border-left:0;border-top:1px solid var(--border);padding:15px 0 0;margin-top:12px}
+ .mh-contact-button{width:100%;justify-content:space-between}
+}
+@media(max-width:600px){
+ .mh-top-inner{min-height:32px;gap:8px}
+ .mh-top-message{font-size:.64rem;gap:6px}
+ .mh-top-links{gap:8px;font-size:.68rem}
+ .mh-top-links a:not(:last-child){display:none}
+ .mh-main{min-height:70px}
+ .mh-brand .brand{font-size:.9rem;gap:8px}
+ .mh-brand .brand img{width:39px;height:39px}
+ .mh-brand .brand small{font-size:.55rem}
+}
+@media(max-width:350px){.mh-top-links a svg{display:none}.mh-top-message{font-size:.58rem}.mh-brand .brand{font-size:.8rem}.mh-brand .brand small{font-size:.5rem}}
+@media(prefers-reduced-motion:reduce){.modern-header,.mh-nav-link::after,.mh-dropdown-trigger svg,.mh-menu-icon span,.mh-contact-button{transition:none}.mh-dropdown{animation:none}.mh-contact-button:hover{transform:none}}
