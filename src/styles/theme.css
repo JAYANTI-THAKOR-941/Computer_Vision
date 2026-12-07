@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #95C11F;
+  --primary-light: #CDEB9B;
+  --secondary: #3D8659;
+  --secondary-dark: #2D6944;
+  --gradient: linear-gradient(120deg, #95C11F, #3D8659);
+  --white: #FFFFFF;
+  --black: #080808;
+  --heading: #111111;
+  --text: #4B5563;
+  --border: #E5E9E2;
+  --light-green: #EDF3E2;
+  --background: #F5F7F3;
+  --font-heading: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --container-width: 1440px;
+  --radius: 12px;
+  --shadow-sm: 0 4px 15px rgb(0 0 0 / 4%);
+  --transition: 180ms ease;
+}
