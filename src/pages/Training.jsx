@@ -1,13 +1,9 @@
-import PageHero from '../components/PageHero.jsx';
-
-export default function Training() {
-  return (
-    <>
-      <PageHero title="Training" description="Explore future technical learning opportunities." />
-      <section className="container section">
-        <h2>Training programmes</h2>
-        <p>Programme details and schedules will be added after confirmation.</p>
-      </section>
-    </>
-  );
-}
+import { useState } from 'react';
+import { PageBanner, SectionTitle, FilterBar, Icon, FeatureList, ButtonLink, FAQ, CTA } from '../components/TechUI.jsx';
+import { programs } from '../data/content.js';
+export default function Training(){const [level,setLevel]=useState('All');return <>
+ <PageBanner label="Training" title="Learn technology by building practical skills." description="Explore proposed learning pathways in hardware, networking, cybersecurity and web development." icon="book"/>
+ <section className="container section"><SectionTitle label="Learning pathways" title="Choose your starting point." description="These are suggested programme outlines, not confirmed scheduled courses or certifications."/><FilterBar items={['All','Foundation','Intermediate']} value={level} onChange={setLevel}/><div className="cv-grid two">{programs.filter(p=>level==='All'||p.level===level).map(p=><article className="cv-card training-card" key={p.title}><div className="tile-top"><span className="cv-icon"><Icon name={p.icon} size={30}/></span><span className="cv-tag">{p.level}</span></div><h3>{p.title}</h3><span className="eyebrow">What you can explore</span><FeatureList items={p.topics}/><ButtonLink to={'/contact?topic='+encodeURIComponent(p.title+' training')} outline>Ask about training</ButtonLink></article>)}</div></section>
+ <section className="cv-muted section"><div className="container"><SectionTitle label="Learning approach" title="Understand. Practice. Apply."/><div className="cv-grid three">{[['01','Concepts','Build a clear foundation of essential terminology and ideas.'],['02','Guided practice','Work through structured exercises in suitable lab environments.'],['03','Application','Connect knowledge to realistic problems and small projects.']].map(([n,t,d])=><article className="cv-card" key={n}><span className="tile-number">{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+ <section className="container section cv-split faq-layout"><SectionTitle label="FAQ" title="Before you begin."/><FAQ items={ [['Do I need prior experience?','Foundation topics are intended as starting points; intermediate topics benefit from basic computing and networking knowledge.'],['Are course dates and fees available?','Dates, fees, delivery format and certification details have not been confirmed.'],['How can I express interest?','Prepare a training enquiry on the contact page.']]}/></section><CTA title="Take the first step in technology learning."/>
+ </>}

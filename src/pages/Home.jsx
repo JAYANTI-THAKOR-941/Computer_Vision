@@ -1,30 +1,14 @@
 import { Link } from 'react-router-dom';
-import { services } from '../data/site.js';
+import { HeroSlider, Icon, SectionTitle, ButtonLink, TechArt, FeatureList, CTA } from '../components/TechUI.jsx';
+import { offerings, industries, articles } from '../data/content.js';
 
-export default function Home() {
-  return (
-    <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <span className="eyebrow">Technology • Innovation • Excellence</span>
-            <h1>Building a smarter <span>digital future.</span></h1>
-            <p>Discover technology, IT infrastructure and digital solutions for a connected world.</p>
-            <div className="actions"><Link className="btn btn-primary" to="/services">Explore services <span aria-hidden="true">→</span></Link><Link className="btn btn-outline" to="/about">About company</Link></div>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <img src="/favicon.svg" alt="" width="144" height="144" />
-            <span className="art-label">COMPUTER VISION / 01</span>
-          </div>
-        </div>
-      </section>
-      <section className="section container">
-        <span className="eyebrow">Explore our focus</span>
-        <h2>Technology for a connected world.</h2>
-        <div className="card-grid">{services.map(item => <article className="service-card" key={item.title}><span className="card-number">{item.symbol}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
-      </section>
-      <section className="section container"><div className="cta"><div><h2>Start a conversation.</h2><p>Explore what comes next for your technology journey.</p></div><Link className="btn btn-primary" to="/contact">Contact us</Link></div></section>
-    </>
-  );
-}
+export default function Home(){return <>
+ <HeroSlider/>
+ <section className="cv-strip"><div className="container cv-strip-grid">{[['server','Infrastructure'],['network','Connectivity'],['shield','Security'],['book','Learning']].map(([icon,label])=><div key={label}><Icon name={icon}/><strong>{label}</strong></div>)}</div></section>
+ <section className="container section cv-split"><TechArt icon="layers" label="Our approach"/><div><SectionTitle label="About Computer Vision" title="Technology with a practical purpose." description="Computer Vision brings a technology-first perspective to computing, connectivity and technical learning. Explore how the right foundations can support everyday work."/><FeatureList items={['Technology aligned with real requirements','A focus on reliability and usability','Learning and responsible digital practices']}/><ButtonLink to="/about" outline>Discover our approach</ButtonLink></div></section>
+ <section className="section cv-muted"><div className="container"><div className="section-heading-row"><SectionTitle label="What we do" title="Explore our technology focus areas."/><ButtonLink to="/services" outline>All services</ButtonLink></div><div className="cv-grid three">{offerings.map((item,i)=><Link className="cv-card service-tile" to={'/services#'+item.id} key={item.id}><div className="tile-top"><span className="cv-icon"><Icon name={item.icon}/></span><span className="tile-number">0{i+1}</span></div><h3>{item.title}</h3><p>{item.description}</p><span className="text-link">Explore <Icon name="arrow" size={16}/></span></Link>)}</div></div></section>
+ <section className="container section"><SectionTitle label="Where technology fits" title="Different environments. Shared possibilities."/><div className="cv-grid four">{industries.map(item=><article className="industry-tile" key={item.title}><Icon name={item.icon} size={30}/><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>
+ <section className="cv-dark section"><div className="container cv-split"><div><SectionTitle label="Knowledge & skills" title="Learn the technology behind the digital world." description="Explore foundational hardware, networking, security and development concepts."/><ButtonLink to="/training">Explore learning</ButtonLink></div><TechArt icon="book" label="Technical learning"/></div></section>
+ <section className="container section"><div className="section-heading-row"><SectionTitle label="Insights" title="Useful technology perspectives."/><ButtonLink to="/blog" outline>Read articles</ButtonLink></div><div className="cv-grid three">{articles.slice(0,3).map(a=><Link key={a.id} to={'/blog#'+a.id} className="cv-card"><span className="cv-tag">{a.category}</span><h3>{a.title}</h3><p>{a.summary}</p><span className="text-link">Read more <Icon name="arrow" size={16}/></span></Link>)}</div></section>
+ <CTA/>
+ </>}

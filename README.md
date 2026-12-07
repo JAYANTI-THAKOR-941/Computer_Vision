@@ -1,13 +1,13 @@
 # Computer Vision
 
-Corporate technology website starter built with React and Vite. The visual direction is inspired by CareerHub: lime green, forest green, white and clean corporate typography.
+A responsive corporate technology website built with React, Vite and React Router. Its lime-green, forest-green and white design system is inspired by CareerHub.
 
 ## Requirements
 
-- Node.js 22.12+ (or Node.js 24 LTS)
+- Node.js 22.12+ (Node.js 24 LTS recommended)
 - npm
 
-## Getting started
+## Run locally
 
 ```bash
 git clone https://github.com/JAYANTI-THAKOR-941/Computer_Vision.git
@@ -18,43 +18,51 @@ npm run dev
 
 Open the local URL printed by Vite (usually http://localhost:5173).
 
-## Scripts
+## Commands
 
-- `npm run dev` — local development
-- `npm run build` — production build in `dist/`
-- `npm run preview` — preview production build
+- `npm run dev` — development server
+- `npm run build` — production bundle in `dist/`
+- `npm run preview` — preview the production bundle
+
+## Pages
+
+| Route | Features |
+| --- | --- |
+| / | Three-slide hero with optional playback, focus areas, industries, insights and CTA |
+| /about | Company introduction, proposed mission, vision and values |
+| /services | Filterable service portfolio, process and FAQ |
+| /products | Searchable and filterable product categories |
+| /solutions | Industry-specific solution layouts |
+| /training | Filterable proposed learning pathways and FAQ |
+| /careers | Career areas and expression-of-interest link; no fabricated vacancies |
+| /blog | Original technology articles with category filtering and expandable content |
+| /contact | Validated local enquiry draft with copy action and topic prefilling |
+| * | Custom 404 page |
 
 ## Structure
 
-- `src/components/` — shared header, footer and brand components
+- `src/components/` — shared navigation, branding, visual components, hero slider, FAQ and filters
 - `src/layouts/` — common page layout
-- `src/pages/` — page components
-- `src/data/` — navigation, brand and sample content
-- `src/styles/` — global design tokens and responsive styles
-- `public/` — static assets and favicon
+- `src/pages/` — route components
+- `src/data/site.js` — brand and navigation
+- `src/data/content.js` — service, product, solution, training and blog content
+- `src/styles/theme.css` — global design tokens
+- `src/styles/global.css` — base styling and responsive navigation
+- `src/styles/pages.css` — page layouts and interactive component styling
+- `public/` — favicon and static asset folder
 
-## Routes
+## Design
 
-Home, About, Services, Products, Solutions, Training, Careers, Blog, Contact and a 404 page.
-
-## Design tokens
-
-| Token | Color |
-| --- | --- |
-| Primary | #95C11F |
-| Secondary | #3D8659 |
-| Dark green | #2D6944 |
-| Light green | #CDEB9B |
-| Background | #F5F7F3 |
-| White | #FFFFFF |
-| Black | #080808 |
-
-Poppins and Inter are used with system font fallbacks. Styles are plain CSS, with responsive navigation and reduced-motion support.
+Primary #95C11F; secondary #3D8659; dark green #2D6944; light green #CDEB9B; background #F5F7F3. Poppins and Inter with system fallbacks. The site uses lightweight CSS technology illustrations and inline SVG icons, responsive grids, keyboard-focus styles, and reduced-motion support.
 
 ## Deployment
 
-For Vercel, select the Vite preset, build command `npm run build` and output directory `dist`. The included `vercel.json` handles client-side routes. Other hosts need an equivalent SPA fallback to `index.html`.
+On Vercel, select the Vite preset, build command `npm run build`, output directory `dist`. The included `vercel.json` handles client-side routes. Other hosting platforms need an equivalent SPA fallback.
 
-## Project status
+## Before publication
 
-Initial frontend foundation only. The logo, services and page copy are proposed placeholders; replace with approved company information before publishing. No backend, real enquiry submission, or authentication is implemented. No secrets should be committed. Local dependencies and lockfile are generated with `npm install`; commit the resulting lockfile for reproducible future installs.
+- Confirm the company name presentation, official logo, contact details, mission, services, product availability and training offerings.
+- Replace proposed marketing copy and illustrative graphics with approved content as needed.
+- Configure a real backend or approved enquiry delivery channel. The contact form currently prepares a local draft only: it does not send email, store data on a server, or submit applications.
+- No actual jobs, prices, customer reviews or business claims have been fabricated.
+- Install dependencies, commit the generated package lockfile, run the production build, and perform browser testing before deployment.

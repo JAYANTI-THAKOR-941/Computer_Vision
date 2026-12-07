@@ -1,13 +1,7 @@
-import PageHero from '../components/PageHero.jsx';
-
-export default function Careers() {
-  return (
-    <>
-      <PageHero title="Careers" description="Explore future opportunities at Computer Vision." />
-      <section className="container section">
-        <h2>Career opportunities</h2>
-        <p>No verified vacancies have been published in this starter.</p>
-      </section>
-    </>
-  );
-}
+import { PageBanner, SectionTitle, Icon, ButtonLink, CTA, FAQ } from '../components/TechUI.jsx';
+export default function Careers(){return <>
+ <PageBanner label="Careers" title="Explore a future in technology." description="Discover technical career areas and prepare an expression of interest." icon="people"/>
+ <section className="container section"><div className="careers-status"><span className="status-dot"/><div><h2>Current openings</h2><p>No verified job vacancies are currently published on this website.</p></div><ButtonLink outline to="/contact?topic=Career%20enquiry">Express interest</ButtonLink></div></section>
+ <section className="cv-muted section"><div className="container"><SectionTitle label="Career areas" title="Technology paths worth exploring." description="These examples describe potential career interests, not advertised vacancies."/><div className="cv-grid three">{[['settings','IT Support','Troubleshooting, maintenance and user support.'],['network','Networking','Connectivity, network operations and documentation.'],['shield','Cyber Security','Security awareness, monitoring and defensive practices.'],['code','Development','Web technologies and software development.'],['book','Technical Training','Teaching, lab exercises and learner support.'],['monitor','Infrastructure','Computing systems, storage and hardware.']].map(([icon,title,description])=><article className="cv-card" key={title}><span className="cv-icon"><Icon name={icon}/></span><h3>{title}</h3><p>{description}</p></article>)}</div></div></section>
+ <section className="container section cv-split faq-layout"><SectionTitle label="Career enquiries" title="Prepare for the next step."/><FAQ items={ [['Can I apply for a current position?','No confirmed position is listed. Use the contact page to prepare an expression of interest.'],['What should I include?','A short introduction, your skills, preferred role and relevant experience. Do not share identity documents or sensitive data.'],['Does an enquiry guarantee an interview?','No. An expression of interest is not a job application or a promise of an interview.']]}/></section><CTA title="Interested in a technology career?" button="Prepare career enquiry" to="/contact?topic=Career%20enquiry"/>
+ </>}

@@ -1,13 +1,10 @@
-import PageHero from '../components/PageHero.jsx';
-
-export default function Services() {
-  return (
-    <>
-      <PageHero title="Services" description="Explore proposed technology service categories." />
-      <section className="container section">
-        <h2>Service portfolio</h2>
-        <p>Detailed service descriptions will be added after the company offering is confirmed.</p>
-      </section>
-    </>
-  );
-}
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { PageBanner, SectionTitle, Icon, FilterBar, FeatureList, ButtonLink, CTA, FAQ } from '../components/TechUI.jsx';
+import { offerings } from '../data/content.js';
+export default function Services(){const [category,setCategory]=useState('All');const {hash}=useLocation();useEffect(()=>{if(hash){setCategory('All');requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView({block:'start'}))}},[hash]);const list=offerings.filter(o=>category==='All'||o.category===category);return <>
+ <PageBanner label="Services" title="Technology for everyday business needs." description="Explore proposed service areas, from computing and connectivity to security and technical support." icon="settings"><ButtonLink>Discuss a requirement</ButtonLink></PageBanner>
+ <section className="container section"><SectionTitle label="Service portfolio" title="Find the right technology area."/><FilterBar items={['All','Infrastructure','Security','Support','Software']} value={category} onChange={setCategory}/><div className="cv-grid two">{list.map(o=><article id={o.id} className="cv-card service-detail" key={o.id}><span className="cv-icon"><Icon name={o.icon} size={30}/></span><div><span className="cv-tag">{o.category}</span><h3>{o.title}</h3><p>{o.description}</p><FeatureList items={o.items}/><ButtonLink to={'/contact?topic='+encodeURIComponent(o.title)} outline>Enquire</ButtonLink></div></article>)}</div></section>
+ <section className="cv-muted section"><div className="container"><SectionTitle label="Process" title="From a requirement to a clear plan."/><div className="cv-grid four">{['Understand requirements','Explore options','Plan implementation','Review and maintain'].map((t,i)=><article className="process-step" key={t}><span>0{i+1}</span><h3>{t}</h3></article>)}</div></div></section>
+ <section className="container section cv-split faq-layout"><SectionTitle label="FAQ" title="Common service questions."/><FAQ items={ [['How do I ask about a service?','Open the enquiry page and prepare a message describing your requirements.'],['Are all listed services currently available?','These categories are proposed website content. Actual availability and commercial terms require company confirmation.'],['Can a solution be customized?','Requirements, budget, existing systems and support needs should be discussed before any solution is selected.']]}/></section><CTA/>
+ </>}

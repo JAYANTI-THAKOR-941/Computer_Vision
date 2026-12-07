@@ -1,13 +1,9 @@
-import PageHero from '../components/PageHero.jsx';
-
-export default function Blog() {
-  return (
-    <>
-      <PageHero title="Blog" description="Technology articles and company updates." />
-      <section className="container section">
-        <h2>Latest articles</h2>
-        <p>Articles will be added as the website develops.</p>
-      </section>
-    </>
-  );
-}
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { PageBanner, SectionTitle, FilterBar, Icon, CTA } from '../components/TechUI.jsx';
+import { articles } from '../data/content.js';
+export default function Blog(){const [category,setCategory]=useState('All');const [expanded,setExpanded]=useState('');const {hash}=useLocation();useEffect(()=>{if(hash){const id=hash.slice(1);if(articles.some(a=>a.id===id)){setCategory('All');setExpanded(id);requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView({block:'start'}))}}},[hash]);const featured=articles[0];return <>
+ <PageBanner label="Knowledge hub" title="Insights for a smarter digital world." description="Read practical articles about hardware, networking and everyday cybersecurity." icon="book"/>
+ <section className="container section"><article className="blog-feature"><div><span className="eyebrow">FEATURED ARTICLE / {featured.category}</span><h2>{featured.title}</h2><p>{featured.summary}</p><a className="btn btn-primary" href={'#'+featured.id} onClick={()=>{setCategory('All');setExpanded(featured.id)}}>Read featured article <Icon name="arrow" size={18}/></a></div><div className="blog-art"><Icon name="network" size={110}/></div></article></section>
+ <section className="container section blog-articles"><SectionTitle label="Articles" title="Explore technology topics."/><FilterBar items={['All','Networking','Cyber Security','Hardware']} value={category} onChange={setCategory}/><div className="cv-grid two">{articles.filter(a=>category==='All'||a.category===category).map(a=><article id={a.id} className="cv-card blog-card" key={a.id}><span className="cv-tag">{a.category}</span><h3>{a.title}</h3><p>{a.summary}</p><button className="text-link read-button" aria-expanded={expanded===a.id} aria-controls={'body-'+a.id} onClick={()=>setExpanded(expanded===a.id?'':a.id)}>{expanded===a.id?'Close article':'Read article'} <Icon name="arrow" size={16}/></button><div id={'body-'+a.id} hidden={expanded!==a.id} className="article-body">{a.body.map((p,i)=><p key={i}>{p}</p>)}</div></article>)}</div></section><CTA title="Have a technology question?"/>
+ </>}
