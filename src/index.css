@@ -1,0 +1,30 @@
+body {
+  margin: 0;
+}
+
+.cv-page {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 6rem) 5%;
+  color: #18261f;
+  font: 1rem/1.65 'Poppins', sans-serif;
+}
+
+.cv-page h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+}
+
+.cv-page article {
+  margin: 2rem 0;
+}
+
+.cv-page h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cv-page a {
+  color: #00694e;
+}

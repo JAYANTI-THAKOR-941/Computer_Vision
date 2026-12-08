@@ -1,9 +1,17 @@
-import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { PageBanner, SectionTitle, Icon, FAQ } from '../components/TechUI.jsx';
-export default function Contact(){const [params]=useSearchParams();const [form,setForm]=useState({name:'',email:'',topic:params.get('topic')||'',message:''});const [draft,setDraft]=useState('');const [notice,setNotice]=useState('');useEffect(()=>{setForm(f=>({...f,topic:params.get('topic')||''}));setDraft('');setNotice('')},[params]);function change(e){setForm(f=>({...f,[e.target.name]:e.target.value}));setDraft('');setNotice('')}function prepare(e){e.preventDefault();setDraft('Computer Vision enquiry\nName: '+form.name.trim()+'\nEmail: '+form.email.trim()+'\nTopic: '+form.topic.trim()+'\n\n'+form.message.trim());setNotice('Draft prepared locally. No message has been sent.')}async function copy(){try{await navigator.clipboard.writeText(draft);setNotice('Draft copied. No message has been sent.')}catch{setNotice('Copy is unavailable. Select the draft text to copy it manually.')}}return <>
- <PageBanner label="Contact us" title="Let’s start with your requirements." description="Prepare an enquiry about technology, products, learning or career interests." icon="mail"/>
- <section className="container section contact-grid"><aside><SectionTitle label="Get in touch" title="How can we help?" description="Choose a topic and describe what you need. Official company contact details will be added once confirmed."/><div className="contact-info"><span className="cv-icon"><Icon name="mail"/></span><div><h3>Email & phone</h3><p>Official contact information is not yet published.</p></div></div><div className="contact-info"><span className="cv-icon"><Icon name="settings"/></span><div><h3>Enquiry topics</h3><p>Services, products, training, careers and general technology requirements.</p></div></div><p className="contact-note">This form prepares a local draft only. It does not transmit or store your information on a server. Avoid including passwords or sensitive documents.</p></aside>
- <div className="cv-card contact-form"><h2>Prepare an enquiry</h2><form onSubmit={prepare}><div className="cv-grid two form-row"><label>Full name<input name="name" autoComplete="name" value={form.name} onChange={change} required maxLength={100} placeholder="Your name"/></label><label>Email address<input name="email" type="email" autoComplete="email" value={form.email} onChange={change} required maxLength={200} placeholder="you@example.com"/></label></div><label>Enquiry topic<input name="topic" value={form.topic} onChange={change} required maxLength={150} placeholder="e.g. Networking"/></label><label>Your message<textarea name="message" value={form.message} onChange={change} required rows={6} maxLength={3000} placeholder="Describe your requirements"/></label><button className="btn btn-primary" type="submit">Prepare message <Icon name="arrow" size={18}/></button></form><p role="status" className="form-status">{notice}</p>{draft&&<div className="draft-preview"><label>Prepared message<textarea readOnly rows={8} value={draft}/></label><button type="button" className="btn btn-outline" onClick={copy}>Copy enquiry</button></div>}</div></section>
- <section className="cv-muted section"><div className="container cv-split faq-layout"><SectionTitle label="FAQ" title="About your enquiry."/><FAQ items={ [['Does this form send an email?','No. It prepares a draft locally. Sending will require an approved contact address and a connected backend.'],['What details should I include?','Describe your requirements, timeline and any relevant preferences. Avoid sensitive personal information.']]}/></div></section>
- </>}
+import { useSearchParams } from "react-router-dom";
+
+export default function Contact() {
+  const [params] = useSearchParams();
+  const topic = params.get("topic") || "Project enquiry";
+
+  return (
+    <section className="cv-page">
+      <h1>Contact Computer Vision</h1>
+      <p>
+        Prepare an enquiry with your project requirements and timeline.
+        Add your Computer Vision contact’s address in your email app.
+      </p>
+      <a href={`mailto:?subject=${encodeURIComponent(topic)}`}>Open email draft</a>
+    </section>
+  );
+}

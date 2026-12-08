@@ -1,8 +1,14 @@
-import { PageBanner, SectionTitle, TechArt, FeatureList, Icon, CTA } from '../components/TechUI.jsx';
-export default function About(){const values=[['shield','Responsibility','Make thoughtful choices about security and technology use.'],['settings','Reliability','Consider maintainability and practical day-to-day needs.'],['people','Collaboration','Understand people, requirements and workflows before proposing technology.'],['book','Learning','Keep developing knowledge as tools and systems evolve.']];return <>
- <PageBanner label="About us" title="A practical vision for technology." description="Explore the purpose and principles behind the Computer Vision website." icon="layers"/>
- <section className="container section cv-split"><div><SectionTitle label="Who we are" title="Technology starts with understanding." description="Computer Vision is presented as a corporate technology platform focused on computing, IT infrastructure, networking and technical skills. The website brings these areas together in one place."/><p>Our proposed approach emphasizes understanding requirements, exploring appropriate solutions and making technology easier to understand.</p><FeatureList items={['Practical technology foundations','Clear communication and documentation','Security-conscious decision making']}/></div><TechArt icon="network" label="Connected thinking"/></section>
- <section className="section cv-muted"><div className="container cv-grid two"><article className="cv-card mission-card"><span className="eyebrow">01 / MISSION</span><h2>Make technology more approachable.</h2><p>Help people understand and explore technology suited to their needs.</p></article><article className="cv-card mission-card dark-panel"><span className="eyebrow">02 / VISION</span><h2>A more capable digital future.</h2><p>Promote connected, responsible and practical technology environments.</p></article></div></section>
- <section className="container section"><SectionTitle label="Our proposed values" title="Principles that guide the approach."/><div className="cv-grid four">{values.map(([icon,title,description])=><article className="cv-card" key={title}><span className="cv-icon"><Icon name={icon}/></span><h3>{title}</h3><p>{description}</p></article>)}</div></section>
- <CTA title="Discover what we focus on." description="Explore the technology areas presented on this website." button="View services" to="/services"/>
- </>}
+import { Link } from "react-router-dom";
+
+export default function About() {
+  return (
+    <section className="cv-page">
+      <h1>About Computer Vision</h1>
+      <p>
+        Computer Vision helps businesses build websites and applications, secure
+        their networks, and manage the infrastructure their teams rely on.
+      </p>
+      <Link to="/services">Explore our services</Link>
+    </section>
+  );
+}

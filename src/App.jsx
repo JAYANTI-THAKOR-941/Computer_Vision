@@ -1,31 +1,55 @@
-import { Routes, Route } from 'react-router-dom';
-import MainLayout from './layouts/MainLayout.jsx';
-import Home from './pages/Home.jsx';
-import About from './pages/About.jsx';
-import Services from './pages/Services.jsx';
-import Products from './pages/Products.jsx';
-import Solutions from './pages/Solutions.jsx';
-import Training from './pages/Training.jsx';
-import Careers from './pages/Careers.jsx';
-import Blog from './pages/Blog.jsx';
-import Contact from './pages/Contact.jsx';
-import NotFound from './pages/NotFound.jsx';
+import React from "react";
+import { Link, Routes, Route, useLocation } from "react-router-dom";
 
-export default function App() {
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Services from "./pages/Services";
+import Contact from "./pages/Contact";
+import { services, solutions } from "./data/offerings";
+
+const App = () => {
+  const { pathname } = useLocation();
+
   return (
-    <Routes>
-      <Route element={<MainLayout />}>
-        <Route index element={<Home />} />
-        <Route path="about" element={<About />} />
-        <Route path="services" element={<Services />} />
-        <Route path="products" element={<Products />} />
-        <Route path="solutions" element={<Solutions />} />
-        <Route path="training" element={<Training />} />
-        <Route path="careers" element={<Careers />} />
-        <Route path="blog" element={<Blog />} />
-        <Route path="contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <>
+      <Header key={pathname} />
+
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          {services.map((service) => (
+            <Route key={service.path} path={service.path} element={<Services service={service} />} />
+          ))}
+          <Route path="/solutions" element={
+            <section className="cv-page">
+              <h1>Business solutions</h1>
+              {solutions.map((solution) => (
+                <article key={solution.title}>
+                  <h2>{solution.title}</h2>
+                  <p>{solution.description}</p>
+                </article>
+              ))}
+              <Link to="/contact">Discuss your requirements</Link>
+            </section>
+          } />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={
+            <section className="cv-page">
+              <h1>Page not found</h1>
+              <Link to="/">Return to the home page</Link>
+            </section>
+          } />
+        </Routes>
+      </main>
+
+      <Footer />
+    </>
   );
-}
+};
+
+export default App;
