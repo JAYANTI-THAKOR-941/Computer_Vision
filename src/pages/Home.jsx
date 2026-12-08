@@ -46,7 +46,9 @@ const slides = [
     highlight: "Business Forward.",
     description:
       "We build innovative software, secure infrastructure and scalable digital solutions that help businesses thrive in the digital world.",
-    image: "/images/home/hero-technology.jpg",
+
+    image: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1600&q=90",
+
     button: "Explore Services",
     path: "/services"
   },
@@ -56,7 +58,9 @@ const slides = [
     highlight: "Digital Reality.",
     description:
       "From modern websites to intelligent business applications, we deliver technology solutions designed around your business goals.",
-    image: "/images/home/hero-development.jpg",
+
+   image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=90",
+
     button: "Discover Solutions",
     path: "/solutions"
   },
@@ -66,7 +70,9 @@ const slides = [
     highlight: "Secure Future.",
     description:
       "Protect your digital assets, modernize your infrastructure and accelerate business growth with reliable IT solutions.",
-    image: "/images/home/hero-security.jpg",
+
+    image: "https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1600&q=90",
+
     button: "Get in Touch",
     path: "/contact"
   }
